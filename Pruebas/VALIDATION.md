@@ -1,0 +1,19 @@
+# Experimental validation checklist
+
+Status: Full experimental v0.1.1 checkpoint prepared for local commit. The owner reported satisfaction with Multiple and selected its exact restoration; no detailed per-host test record has been supplied. Not Revit-certified. Run `python Pruebas/Regression/test_match_workset.py` with CPython 3 (offline test runner; mocks are not Revit). Use Visual Studio 2026 and compatible pyRevit host/engine. On a disposable workshared model, reload extension and restart for Keyboard Shortcuts. Repeat on 2021, 2022, 2023, 2024, 2025, 2026, 2027; record actual host/build, pyRevit/engine, outcome and evidence for each. No host test has been executed here.
+
+- Existing Display Worksets opens, Light/Dark (where supported), colors, Apply/Off, search and selection still behave as baseline.
+- New ribbon button, Light/Dark icon, KS registration; no unwanted dialog.
+- Normal click with no preselection: pick reference then select one or multiple targets with Multiple checked. Verify no workset changes during selection; Finish applies one eligible batch and terminates the normal command (no second target-picking cycle); Undo reverts it. Esc/Cancel before Finish leaves all unchanged. Test single-target completion when Multiple is unchecked; verify native behavior. Confirm workset property only, no movement or other parameter changes; repeat different categories. Test TAB chains and drag rectangles within PickObjects independently on every host; record limitations, do not assume support. Use Shift-click for explicit rectangles if normal multi-pick does not support them.
+- Verify the status bar explicitly says SOURCE for the first pick and TARGET with the destination workset name for subsequent picks. With one preselected element, verify it is a TARGET, not the source.
+- Shift-click with no selection: pick source, drag a rectangle over multiple targets; repeat with a second rectangle. Test both drag directions, empty rectangle, rectangle including source, Esc before source and at rectangle, and Undo once per successful rectangle. Verify no partial writes on batch failure. Normal click must support native multi-pick and Finish; it no longer commits after each click when Multiple is checked.
+- Preselect one target, then multiple mixed worksets (including native rectangle and Tab selection, with normal and Shift-click); pick reference (also included in selection if desired); verify only eligible targets changed and one Undo reverts batch. Same workset is a silent no-op. Esc at reference: no change.
+- Verify non-workshared, family, read-only, linked elements, type, group, assembly, pinned, closed workset, other-user ownership and missing/wrong/read-only parameter are rejected or skipped; no writes to reference or unrelated elements. Check native failure handling/rollback and reported status with a real permission conflict. Verify no automatic checkout of worksets, sync or active workset changes.
+- With native Worksets Display active, verify colors after change, Undo/Redo and switching views; no extra graphic overrides. Check visibility changes if destination hidden and native Revit warnings.
+- Test large preselection and mixed eligibility; one atomic eligible batch, no retries on failure. Review worksharing ownership consequences; normal Revit element borrowing may occur.
+- Test native warnings, cancellation, selection preservation and any constraint/dependent element behavior. Record limitations. Never mark a version approved from mocks alone.
+
+
+## Release integrity
+
+Run `python Pruebas/Regression/verify_release_v011.py` from the extension root in addition to the original 31 checks. The guard verifies the exact restored runtime files and frozen rule snapshot, prior test suite, release documentation and absence of a Continuous normal-selection loop by pinning the approved script. It does not certify native Revit behavior. Review Git Changes before commit; no cleanup BAT is included.

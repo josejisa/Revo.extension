@@ -26,3 +26,8 @@ Desktop.ini
 *.000*.rfa
 *.000*.rte
 *.slog
+# Local build/test artifacts
+.pytest_cache/
+.coverage
+bin/
+obj/

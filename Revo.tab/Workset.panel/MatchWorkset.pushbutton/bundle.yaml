@@ -1,0 +1,7 @@
+title: "Match\nWorkset"
+tooltip: |-
+  Copy a correct source element's workset. With no selection, pick source then select multiple targets; keep Multiple checked and click Finish to apply. Esc cancels before applying. With preselection, all selected elements are targets: pick source to apply.
+
+  Shift-Click:
+  With no selection, pick source then drag target rectangles; Esc finishes. With preselection, use the same target-first workflow.
+author: Revo
